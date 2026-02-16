@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Model Performance Dashboard{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h2 class="title">Spam Classifier Metrics</h2>
+    
+    <div id="metrics-error" class="error" style="display:none"></div>
+  </section>
+
+  <section class="grid-2 charts-grid">
+    <div class="panel-chart lazy-chart" data-chart="overall">
+      <h3>Overall Scores</h3>
+      <p class="subtext">Accuracy, Precision, Recall, F1, and ROC AUC summarize each model’s aggregate performance. Higher is better.</p>
+      <canvas id="barOverall"></canvas>
+    </div>
+    <div class="panel-chart lazy-chart" data-chart="radar">
+      <h3>Radar Comparison</h3>
+      <p class="subtext">Radar view helps compare strengths across metrics per model at a glance.</p>
+      <canvas id="radarChart"></canvas>
+    </div>
+    <div class="panel-chart lazy-chart" data-chart="roc">
+      <h3>ROC Curves</h3>
+      <p class="subtext">True Positive Rate vs False Positive Rate across thresholds. Curves closer to top-left are better.</p>
+      <canvas id="rocChart"></canvas>
+    </div>
+    <div class="panel-chart lazy-chart" data-chart="pr">
+      <h3>Precision-Recall Curves</h3>
+      <p class="subtext">Useful for imbalanced data. Curves closer to top-right indicate better precision-recall trade-offs.</p>
+      <canvas id="prChart"></canvas>
+    </div>
+    <div class="panel-chart lazy-chart" data-chart="confusions">
+      <h3>Confusion Matrices</h3>
+      <p class="subtext">Shows counts of TN, FP, FN, TP. Lower FP/FN is typically more desirable.</p>
+      <div class="confusion-grid">
+        <canvas id="cmNb"></canvas>
+        <canvas id="cmRf"></canvas>
+        <canvas id="cmLstm"></canvas>
+        <canvas id="cmMeta"></canvas>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}
+
+

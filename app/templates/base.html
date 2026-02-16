@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Email Spam Classifier{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container header-row">
+        <h1 class="brand">Email Spam Classifier</h1>
+        <nav class="header-actions">
+          {% if session.get('credentials') %}
+            <form action="{{ url_for('auth.logout') }}" method="post">
+              <button type="submit" class="btn btn-secondary">Logout</button>
+            </form>
+            <form action="{{ url_for('auth.change_user') }}" method="post">
+              <button type="submit" class="btn">Change User</button>
+            </form>
+          {% else %}
+            <a href="{{ url_for('auth.authorize') }}" class="btn">Login</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+    
+    {% block scripts %}{% endblock %}
+  </body>
+  </html>
+
+

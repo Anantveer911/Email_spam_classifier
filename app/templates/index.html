@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+
+
+{% block title %}Email Spam Classifier{% endblock %}
+
+
+{% block content %}
+  <section class="card">
+    {% if logged_in %}
+      <h2>Email Spam Classifier</h2>
+      <p>Click below to fetch and classify your latest emails.</p>
+      <div class="actions">
+        <button id="fetchBtn" class="btn">Load Latest Emails</button>
+      </div>
+    {% else %}
+      <h2>Email Spam Classifier</h2>
+      <p>Please sign in with Google to allow read-only access to your inbox.</p>
+      <a href="{{ url_for('auth.authorize') }}" class="btn">Login with Google</a>
+    {% endif %}
+  </section>
+
+
+  <section id="results" class="results-grid" aria-live="polite"></section>
+{% endblock %}
+
+
+{% block scripts %}
+  <script>
+    window.APP_CONFIG = {
+      loggedIn: {{ 'true' if logged_in else 'false' }}
+    };
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
